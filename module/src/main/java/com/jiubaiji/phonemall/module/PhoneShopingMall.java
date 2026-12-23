@@ -5,7 +5,7 @@ public class PhoneShopingMall {
     private String coverImages;
     private String brand;
     private String phoneName;
-    private float price;
+    private Float price;
     private String phoneDetail;
     private Long createTime;
     private Long updateTime;
@@ -43,11 +43,11 @@ public class PhoneShopingMall {
         this.phoneName = phoneName;
     }
 
-    public float getPrice() {
+    public Float getPrice() {
         return price;
     }
 
-    public void setPrice(float price) {
+    public void setPrice(Float price) {
         this.price = price;
     }
 

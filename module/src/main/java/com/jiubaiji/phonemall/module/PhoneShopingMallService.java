@@ -1,5 +1,6 @@
 package com.jiubaiji.phonemall.module;
 
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -9,11 +10,11 @@ import java.util.List;
 public class PhoneShopingMallService {
     @Autowired
     private PhoneShopingMallMapper phoneShopingMallMapper;
-    public List<PhoneList> getInfo() {
+    public List<PhoneShopingMall> getInfo() {
         return phoneShopingMallMapper.getInfo();
     }
-    public List<PhoneDetail> getDetail() {
-        return phoneShopingMallMapper.getDetail();
+    public PhoneShopingMall getDetail(Long phoneId) {
+        return phoneShopingMallMapper.getDetail(phoneId);
     }
 
     public int create(String coverImages,String brand,String phoneName,float price,String phoneDetail)

@@ -1,23 +1,28 @@
-package com.jiubaiji.phonemall.module;
+package com.jiubaiji.phonemall.app.domain;
 
-public class PhoneDetail {
+import java.util.List;
+
+public class PhoneDetailVO {
     //private Long id;
-    private String coverImages;
+    private List<String> coverImages;
     private String brand;
     private String phoneName;
-    private float price;
+    private Float price;
     private String phoneDetail;
     //private Long createTime;
     //private Long updateTime;
     //private Integer isDeleted;
 
-    public String getCoverImages() {
+
+    public List<String> getCoverImages() {
         return coverImages;
     }
 
-    public void setCoverImages(String coverImages) {
+    public void setCoverImages(List<String> coverImages) {
         this.coverImages = coverImages;
     }
+
+
 
     public String getBrand() {
         return brand;
@@ -35,11 +40,11 @@ public class PhoneDetail {
         this.phoneName = phoneName;
     }
 
-    public float getPrice() {
+    public Float getPrice() {
         return price;
     }
 
-    public void setPrice(float price) {
+    public void setPrice(Float price) {
         this.price = price;
     }
 

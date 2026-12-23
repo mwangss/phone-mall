@@ -1,16 +1,17 @@
 package com.jiubaiji.phonemall.module;
 
+
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
 @Mapper
 public interface PhoneShopingMallMapper {
-    @Select("SELECT SUBSTRING_INDEX(cover_images, '$', 1) phone_images,phone_name,price FROM phone_shoping_mall WHERE  is_deleted = 0")
-    List<PhoneList> getInfo();
+    @Select("SELECT SUBSTRING_INDEX(cover_images, '$', 1) as cover_images,phone_name,price,id FROM phone_shoping_mall WHERE  is_deleted = 0")
+    List<PhoneShopingMall> getInfo();
 
-    @Select("SELECT cover_images,brand,phone_name,price,phone_detail FROM phone_shoping_mall WHERE  is_deleted = 0")
-    List<PhoneDetail> getDetail();
+    @Select("SELECT cover_images,brand,phone_name,price,phone_detail FROM phone_shoping_mall WHERE id = #{phoneId} and is_deleted = 0")
+    PhoneShopingMall getDetail(@Param("phoneId") Long phoneId);
 
     int insert(@Param("phoneShopingMall") PhoneShopingMall phoneShopingMall);
 

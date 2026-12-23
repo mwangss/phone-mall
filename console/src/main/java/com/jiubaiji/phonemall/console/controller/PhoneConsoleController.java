@@ -1,14 +1,11 @@
 package com.jiubaiji.phonemall.console.controller;
 
-import com.jiubaiji.phonemall.module.PhoneDetail;
-import com.jiubaiji.phonemall.module.PhoneList;
 import com.jiubaiji.phonemall.module.PhoneShopingMallService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
 @RestController
 public class PhoneConsoleController {
     @Autowired
