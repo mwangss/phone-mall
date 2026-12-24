@@ -4,7 +4,7 @@ baseUrl: [http://localhost:8080](http://localhost:8080)
 
 ### 1、手机信息列表
 
-/phone/info
+/phone/list
 
 参数：
 
@@ -16,7 +16,7 @@ baseUrl: [http://localhost:8080](http://localhost:8080)
         {
             phoneImage:[String],
             phoneName:[String],
-            price:[Float],
+            price:[BigDecimal],
             phoneId:[Long]
         }
     ]
@@ -38,7 +38,7 @@ phoneId:[Long]
     coverImages:[String[]],
     brand:[String]
     phoneName:[String],
-    price:[Float],
+    price:[BigDecimal],
     phoneDetail:[String]
 }
 ```
@@ -56,7 +56,7 @@ baseUrl: [http://localhost:8081](http://localhost:8081)
 coverImage:[String]
 brand:[String]
 phoneName:[String]
-price:[Float]
+price:[BigDecimal]
 phoneDetail:[String]
 
 返回:
@@ -73,7 +73,7 @@ phoneId:[Long]
 coverImage:[String]
 brand:[String]
 phoneName:[String]
-price:[Float]
+price:[BigDecimal]
 phoneDetail:[String]
 
 返回:
@@ -97,7 +97,7 @@ phoneId:[Long]
 ```sql
 create database if not exists mobile_marketplace;
 use mobile_marketplace;
-create table if not exists `phone_shoping_mall`(
+create table if not exists `phone`(
     `id` bigint unsigned not null auto_increment,
     `cover_images` varchar(2000) character set utf8mb4 collate 
      utf8mb4_unicode_ci not null comment '轮播图首页$拼接',

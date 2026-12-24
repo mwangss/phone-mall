@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jiubaiji.phonemall.module.mapper.PhoneMapper">
+
+    <insert id="insert">
+
+        INSERT INTO phone (cover_images,brand,phone_name,price,phone_detail,create_time,update_time,is_deleted)
+        VALUES (#{phone.coverImages}, #{phone.brand}, #{phone.phoneName},
+                #{phone.price}, #{phone.phoneDetail},#{phone.createTime},
+                #{phone.updateTime},#{phone.isDeleted})
+    </insert>
+
+    <update id="update">
+        UPDATE phone
+        SET  cover_images = #{phone.coverImages}, brand = #{phone.brand},
+             phone_name = #{phone.phoneName}, price = #{phone.price},
+             phone_detail = #{phone.phoneDetail},update_time = #{phone.updateTime}
+        WHERE id = #{phone.id}
+    </update>
+
+</mapper>

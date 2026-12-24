@@ -1,18 +1,19 @@
-package com.jiubaiji.phonemall.module;
+package com.jiubaiji.phonemall.module.entity;
 
 import lombok.Data;
 
+import java.math.BigDecimal;
+
 @Data
-public class PhoneShopingMall {
+public class Phone {
     private Long id;
     private String coverImages;
     private String brand;
     private String phoneName;
-    private Float price;
+    private BigDecimal price;
     private String phoneDetail;
     private Long createTime;
     private Long updateTime;
-    private Integer isDeleted;
-
+    private Byte isDeleted;
 
 }

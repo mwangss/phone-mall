@@ -3,10 +3,9 @@ package com.jiubaiji.phonemall.app.controller;
 import com.jiubaiji.phonemall.app.domain.PhoneDetailVO;
 import com.jiubaiji.phonemall.app.domain.PhoneListVO;
 import com.jiubaiji.phonemall.app.domain.PhoneResultVO;
-import com.jiubaiji.phonemall.module.PhoneShopingMall;
-import com.jiubaiji.phonemall.module.PhoneShopingMallService;
+import com.jiubaiji.phonemall.module.entity.Phone;
+import com.jiubaiji.phonemall.module.service.PhoneService;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -16,42 +15,42 @@ import java.util.*;
 
 @Slf4j
 @RestController
-public class PhoneAppController {
+public class PhoneController {
     @Autowired
-    private PhoneShopingMallService phoneShopingMallService;
+    private PhoneService phoneService;
 
-    @RequestMapping("/phone/info")
-    public PhoneResultVO info() {
+    @RequestMapping("/phone/list")
+    public PhoneResultVO list() {
         log.info("收到查询手机信息列表请求");
 
-        List<PhoneShopingMall> mall = phoneShopingMallService.getInfo();
+        List<Phone> mall = phoneService.getList();
 
-        List<PhoneListVO> list = new ArrayList<>();
-        for (PhoneShopingMall temp : mall) {
+        List<PhoneListVO> result = new ArrayList<>();
+        for (Phone temp : mall) {
             PhoneListVO vo = new PhoneListVO();
-            vo.setPhoneId(temp.getId()).setPhoneImage(temp.getCoverImages())
+            vo.setPhoneId(temp.getId()).setPhoneImage(Arrays.asList(temp.getCoverImages().split("\\$")).getFirst())
                     .setPhoneName(temp.getPhoneName()).setPrice(temp.getPrice());
-            list.add(vo);
+            result.add(vo);
         }
-        return new PhoneResultVO(list);
+        return new PhoneResultVO(result);
     }
 
     @RequestMapping("/phone/detail")
     public PhoneDetailVO detail(@RequestParam("phoneId") Long phoneId) {
         log.info("查询手机详情，phoneId={}", phoneId);
 
-        PhoneShopingMall mall = phoneShopingMallService.getDetail(phoneId);
+        Phone mall = phoneService.getDetail(phoneId);
 
-        PhoneDetailVO list = new PhoneDetailVO();
+        PhoneDetailVO result = new PhoneDetailVO();
         if (mall.getCoverImages() != null && !mall.getCoverImages().isEmpty()) {
-            list.setCoverImages(Arrays.asList(mall.getCoverImages().split("\\$")));
+            result.setCoverImages(Arrays.asList(mall.getCoverImages().split("\\$")));
         } else {
-            list.setCoverImages(new ArrayList<>());
+            result.setCoverImages(new ArrayList<>());
         }
-        list.setBrand(mall.getBrand()).setPhoneName(mall.getPhoneName())
+        result.setBrand(mall.getBrand()).setPhoneName(mall.getPhoneName())
                 .setPrice(mall.getPrice()).setPhoneDetail(mall.getPhoneDetail());
 
-        return list;
+        return result;
 
     }
 }
