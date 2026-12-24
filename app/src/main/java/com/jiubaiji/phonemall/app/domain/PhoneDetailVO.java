@@ -9,11 +9,9 @@ import java.util.List;
 @Data
 @Accessors(chain = true)
 public class PhoneDetailVO {
-
     private List<String> coverImages;
     private String brand;
     private String phoneName;
     private BigDecimal price;
     private String phoneDetail;
-
 }

@@ -29,13 +29,11 @@ public class PhoneController {
                          @RequestParam("phoneDetail") String phoneDetail) {
         log.info("更新手机信息请求");
         return 1 == phoneService.update(phoneId, coverImages, brand, phoneName, price, phoneDetail) ? "成功" : "失败";
-
     }
 
     @RequestMapping("/phone/delete")
     public String delete(@RequestParam("phoneId") Long phoneId) {
         log.info("删除手机信息请求，删除phoneId={}", phoneId);
         return 1 == phoneService.delete(phoneId) ? "成功" : "失败";
-
     }
 }

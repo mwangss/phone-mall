@@ -15,5 +15,4 @@ public class Phone {
     private Long createTime;
     private Long updateTime;
     private Byte isDeleted;
-
 }

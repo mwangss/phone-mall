@@ -11,5 +11,4 @@ public class PhoneResultVO {
     public PhoneResultVO(List<PhoneListVO> list) {
         this.list = list;
     }
-
 }

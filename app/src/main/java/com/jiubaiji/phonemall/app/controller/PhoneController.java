@@ -49,8 +49,6 @@ public class PhoneController {
         }
         result.setBrand(mall.getBrand()).setPhoneName(mall.getPhoneName())
                 .setPrice(mall.getPrice()).setPhoneDetail(mall.getPhoneDetail());
-
         return result;
-
     }
 }
