@@ -10,6 +10,6 @@ import java.math.BigDecimal;
 public class PhoneListVO {
     private String phoneImage;
     private String phoneName;
-    private BigDecimal price;
+    private Float price;
     private Long phoneId;
 }

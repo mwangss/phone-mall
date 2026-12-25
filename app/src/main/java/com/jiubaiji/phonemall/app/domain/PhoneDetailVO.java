@@ -12,6 +12,6 @@ public class PhoneDetailVO {
     private List<String> coverImages;
     private String brand;
     private String phoneName;
-    private BigDecimal price;
+    private Float price;
     private String phoneDetail;
 }

@@ -17,7 +17,7 @@ public class PhoneController {
 
     @RequestMapping("/phone/create")
     public String create(@RequestParam("coverImages") String coverImages, @RequestParam("brand") String brand,
-                         @RequestParam("phoneName") String phoneName, @RequestParam("price") BigDecimal price,
+                         @RequestParam("phoneName") String phoneName, @RequestParam("price") Float price,
                          @RequestParam("phoneDetail") String phoneDetail) {
         log.info("新增手机请求");
         return 1 == phoneService.create(coverImages, brand, phoneName, price, phoneDetail) ? "成功" : "失败";
@@ -25,7 +25,7 @@ public class PhoneController {
 
     @RequestMapping("/phone/update")
     public String update(@RequestParam("phoneId") Long phoneId, @RequestParam("coverImages") String coverImages, @RequestParam("brand") String brand,
-                         @RequestParam("phoneName") String phoneName, @RequestParam("price") BigDecimal price,
+                         @RequestParam("phoneName") String phoneName, @RequestParam("price") Float price,
                          @RequestParam("phoneDetail") String phoneDetail) {
         log.info("更新手机信息请求");
         return 1 == phoneService.update(phoneId, coverImages, brand, phoneName, price, phoneDetail) ? "成功" : "失败";

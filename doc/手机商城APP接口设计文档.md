@@ -16,7 +16,7 @@ baseUrl: [http://localhost:8080](http://localhost:8080)
         {
             phoneImage:[String],
             phoneName:[String],
-            price:[BigDecimal],
+            price:[Float],
             phoneId:[Long]
         }
     ]
@@ -38,7 +38,7 @@ phoneId:[Long]
     coverImages:[String[]],
     brand:[String]
     phoneName:[String],
-    price:[BigDecimal],
+    price:[Float],
     phoneDetail:[String]
 }
 ```
@@ -56,7 +56,7 @@ baseUrl: [http://localhost:8081](http://localhost:8081)
 coverImage:[String]
 brand:[String]
 phoneName:[String]
-price:[BigDecimal]
+price:[Float]
 phoneDetail:[String]
 
 返回:
@@ -73,7 +73,7 @@ phoneId:[Long]
 coverImage:[String]
 brand:[String]
 phoneName:[String]
-price:[BigDecimal]
+price:[Float]
 phoneDetail:[String]
 
 返回:
