@@ -22,7 +22,7 @@ public class PhoneService {
         return phoneMapper.getDetail(phoneId);
     }
 
-    public int create(String coverImages, String brand, String phoneName, Float price, String phoneDetail) {
+    public int create(String coverImages, String brand, String phoneName, BigDecimal price, String phoneDetail) {
         Phone phone = new Phone();
         phone.setCoverImages(coverImages);
         phone.setBrand(brand);
@@ -36,7 +36,7 @@ public class PhoneService {
         return phoneMapper.insert(phone);
     }
 
-    public int update(Long phoneId, String coverImages, String brand, String phoneName, Float price, String phoneDetail) {
+    public int update(Long phoneId, String coverImages, String brand, String phoneName, BigDecimal price, String phoneDetail) {
         Phone phone1 = new Phone();
         phone1.setId(phoneId);
         phone1.setCoverImages(coverImages);

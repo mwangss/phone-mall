@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.math.BigDecimal;
 import java.util.*;
 
 @Slf4j
@@ -29,7 +30,7 @@ public class PhoneController {
         for (Phone temp : mall) {
             PhoneListVO vo = new PhoneListVO();
             vo.setPhoneId(temp.getId()).setPhoneImage(Arrays.asList(temp.getCoverImages().split("\\$")).getFirst())
-                    .setPhoneName(temp.getPhoneName()).setPrice(temp.getPrice());
+                    .setPhoneName(temp.getPhoneName()).setPrice(temp.getPrice().floatValue());
             result.add(vo);
         }
         return new PhoneResultVO(result);
@@ -48,7 +49,7 @@ public class PhoneController {
             result.setCoverImages(new ArrayList<>());
         }
         result.setBrand(mall.getBrand()).setPhoneName(mall.getPhoneName())
-                .setPrice(mall.getPrice()).setPhoneDetail(mall.getPhoneDetail());
+                .setPrice(mall.getPrice().floatValue()).setPhoneDetail(mall.getPhoneDetail());
         return result;
     }
 }

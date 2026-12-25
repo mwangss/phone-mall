@@ -10,7 +10,7 @@ public class Phone {
     private String coverImages;
     private String brand;
     private String phoneName;
-    private Float price;
+    private BigDecimal price;
     private String phoneDetail;
     private Long createTime;
     private Long updateTime;
