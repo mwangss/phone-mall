@@ -21,7 +21,12 @@ public class PhoneController {
                          @RequestParam("phoneDetail") String phoneDetail) {
         log.info("新增手机请求");
         BigDecimal priceb = new BigDecimal(price.toString());
-        return 1 == phoneService.create(coverImages, brand, phoneName, priceb, phoneDetail) ? "成功" : "失败";
+        int result = phoneService.create(coverImages, brand, phoneName, priceb, phoneDetail);
+        if (result != 0) {
+            return "自增id是：" + result;
+        } else {
+            return "失败";
+        }
     }
 
     @RequestMapping("/phone/update")

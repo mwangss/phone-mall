@@ -33,7 +33,12 @@ public class PhoneService {
         phone.setCreateTime(now);
         phone.setUpdateTime(now);
         phone.setIsDeleted((byte) 0);
-        return phoneMapper.insert(phone);
+        int rows = phoneMapper.insert(phone);
+        if (rows == 1) {
+            return phone.getId().intValue();
+        } else {
+            return 0;
+        }
     }
 
     public int update(Long phoneId, String coverImages, String brand, String phoneName, BigDecimal price, String phoneDetail) {
